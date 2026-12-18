@@ -198,8 +198,8 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .hero__scrim {
   position: absolute; inset: 0; z-index: 3; pointer-events: none;
   background:
-    linear-gradient(90deg, rgba(11, 17, 24, 0.86) 0%, rgba(11, 17, 24, 0.62) 40%, rgba(11, 17, 24, 0.14) 76%, rgba(11, 17, 24, 0.25) 100%),
-    linear-gradient(180deg, rgba(11, 17, 24, 0.36) 0%, rgba(11, 17, 24, 0.0) 32%, rgba(11, 17, 24, 0.78) 100%);
+    linear-gradient(90deg, rgba(11, 17, 24, 0.84) 0%, rgba(11, 17, 24, 0.56) 35%, rgba(11, 17, 24, 0.08) 68%, rgba(11, 17, 24, 0.18) 100%),
+    linear-gradient(180deg, rgba(11, 17, 24, 0.30) 0%, rgba(11, 17, 24, 0.0) 30%, rgba(11, 17, 24, 0.68) 100%);
 }
 
 .hero__content {
@@ -332,6 +332,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 }
 
 /* ── GENERIC SECTION HEADINGS ── */
+section[id] { scroll-margin-top: calc(var(--hdr-h) + 8px); }
 .sec { padding: 84px 0; }
 .sec--alt { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .sec--dark { background: var(--dark); color: var(--on-dark); }
@@ -569,7 +570,12 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .field input:focus, .field select:focus, .field textarea:focus {
   outline: none; border-color: var(--accent-dark); background: #FFFFFF;
 }
-.field textarea { min-height: 112px; resize: vertical; }
+.field--grow { flex: 1; display: flex; flex-direction: column; }
+.field textarea { min-height: 148px; resize: vertical; }
+.field--grow textarea { flex: 1; }
+.form__perks { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 14px; background: var(--bg); border: 1px solid var(--line); border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: 11.5px; color: var(--ink-2); }
+.form__perks span { display: inline-flex; align-items: center; gap: 6px; }
+.form__perks span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); display: inline-block; }
 .field__err {
   font-size: 12.5px; color: #B91C1C; font-weight: 600; min-height: 16px;
 }
